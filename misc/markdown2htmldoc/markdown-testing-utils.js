@@ -271,6 +271,20 @@ async function renderMarkdownOnGithub(/** @type {string} */ markdown, gfm = true
 
     let html = await res.text();
 
+    // GitHub.com adds some text around IDs in the HTML rendered for Markdown
+    // documents (in particular, for footnote-related tags), presumably to avoid
+    // collisions with the IDs used by the markup and layout of their website,
+    // by prefixing them with `user-content-` and appending a bunch of random
+    // hexadecimal digits. These hex digits will be different for every response
+    // (even if the Markdown content in the request remains the same), so I
+    // crudely post-process the received HTML with a simple regex replacement to
+    // strip the non-deterministic content, to make testing easier and the diffs
+    // of the fixture files cleaner.
+    html = html.replace(
+      /((?:id|href)="#?user-content-[^\s"]+?-)[0-9a-f]{32}(")/g,
+      `$1${'x'.repeat(32)}$2`,
+    );
+
     return html;
   } catch (error) {
     // Undici wraps network errors into `TypeError('fetch failed')` with the
