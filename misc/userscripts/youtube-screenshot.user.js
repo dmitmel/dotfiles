@@ -1,8 +1,9 @@
 // ==UserScript==
 // @name     YouTube screenshotter
-// @version  4
+// @version  1.4
+// @icon     https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_(2017).svg
+// @match    *://www.youtube.com/*
 // @grant    none
-// @match    https://www.youtube.com/*
 // @run-at   document-end
 // ==/UserScript==
 

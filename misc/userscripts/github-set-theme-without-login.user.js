@@ -1,9 +1,10 @@
 // ==UserScript==
 // @name     GitHub set theme without login
-// @version  1
+// @version  1.1
+// @icon     https://github.githubassets.com/favicons/favicon-dark.svg
+// @match    *://github.com/*
+// @match    *://gist.github.com/*
 // @grant    none
-// @match    https://github.com/*
-// @match    https://gist.github.com/*
 // @run-at   document-start
 // ==/UserScript==
 

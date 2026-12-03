@@ -1,10 +1,11 @@
 // ==UserScript==
 // @name        GitLab set theme without login
+// @version     1.1
 // @description DOES NOT WORK
-// @version     1
+// @icon        https://about.gitlab.com/images/ico/favicon-192x192.png
+// @match       *://gitlab.com/*
+// @match       *://salsa.debian.org/*
 // @grant       none
-// @match       https://gitlab.com/*
-// @match       https://salsa.debian.org/*
 // @run-at      document-start
 // ==/UserScript==
 

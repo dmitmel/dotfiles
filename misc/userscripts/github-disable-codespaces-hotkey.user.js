@@ -1,8 +1,9 @@
 // ==UserScript==
 // @name     GitHub Codespaces hotkey (.) disabler
-// @version  4
+// @version  1.4
+// @icon     https://github.githubassets.com/favicons/favicon-dark.svg
+// @match    *://github.com/*
 // @grant    none
-// @match    https://github.com/*
 // @run-at   document-start
 // ==/UserScript==
 
@@ -31,7 +32,7 @@
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', main);
+    document.addEventListener('DOMContentLoaded', main, { once: true });
   } else {
     main();
   }

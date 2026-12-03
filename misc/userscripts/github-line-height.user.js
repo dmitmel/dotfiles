@@ -1,9 +1,9 @@
 // ==UserScript==
 // @name     GitHub line-height
-// @version  6
-// @grant    none
-// @match    https://github.com/*
-// @match    https://gist.github.com/*
+// @version  1.6
+// @icon     https://github.githubassets.com/favicons/favicon-dark.svg
+// @match    *://github.com/*
+// @match    *://gist.github.com/*
 // @grant    GM_addStyle
 // @run-at   document-end
 // ==/UserScript==

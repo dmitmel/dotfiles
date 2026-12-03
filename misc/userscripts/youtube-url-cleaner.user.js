@@ -1,11 +1,11 @@
 // ==UserScript==
 // @name         YouTube URL cleaner
-// @version      1.0
+// @version      1.1
 // @description  Strips parameters like ?t= and ?app= from the URLs of YouTube pages once they get loaded
 // @icon         https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_(2017).svg
-// @match        https://www.youtube.com/*
-// @match        https://youtube.com/*
-// @match        https://m.youtube.com/*
+// @match        *://www.youtube.com/*
+// @match        *://youtube.com/*
+// @match        *://m.youtube.com/*
 // @grant        none
 // @run-at       document-idle
 // ==/UserScript==

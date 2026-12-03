@@ -1,9 +1,10 @@
 // ==UserScript==
 // @name     steamcommunity.com linkfilter disabler
-// @version  1
+// @version  1.1
+// @icon     https://steamcommunity.com/favicon.ico
+// @match    *://steamcommunity.com/linkfilter/*
 // @grant    none
 // @run-at   document-start
-// @match    https://steamcommunity.com/linkfilter/*
 // ==/UserScript==
 
 (() => {

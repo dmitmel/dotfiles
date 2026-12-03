@@ -1,8 +1,9 @@
 // ==UserScript==
 // @name     twitter ?s=20 and ?t= query parameter remover
-// @version  4
+// @version  1.4
+// @icon     https://upload.wikimedia.org/wikipedia/sco/9/9f/Twitter_bird_logo_2012.svg
+// @match    *://twitter.com/*
 // @grant    none
-// @match    https://twitter.com/*
 // @run-at   document-start
 // ==/UserScript==
 

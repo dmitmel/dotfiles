@@ -1,10 +1,11 @@
 // ==UserScript==
 // @name        Переглядач коментарів zno.osvita.ua
+// @version     1.4
 // @description Порт додатку для Google Chrome для безкоштовного перегляду коментарів на сайті zno.osvita.ua.
+// @icon        https://zno.osvita.ua/doc/i/favicons/icon_144x144_zno.png
 // @homepage    https://github.com/Blaumaus/zno-ext/tree/415add75513b734597ca8765bf1658b1b3bd087f
-// @version     4
+// @match       *://zno.osvita.ua/*
 // @grant       none
-// @match       https://zno.osvita.ua/*
 // @run-at      document-end
 // ==/UserScript==
 

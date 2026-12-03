@@ -1,9 +1,9 @@
 // ==UserScript==
 // @name         Sorry, Hacker News, not sorry
-// @version      1.0
+// @version      1.1
 // @description  Attempts to fix the "Sorry." responses from Hacker News
 // @icon         https://news.ycombinator.com/y18.svg
-// @match        https://news.ycombinator.com/*
+// @match        *://news.ycombinator.com/*
 // @grant        GM_xmlhttpRequest
 // @connect      hn.algolia.com
 // @run-at       document-start
