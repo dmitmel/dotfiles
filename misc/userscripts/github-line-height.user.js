@@ -4,41 +4,26 @@
 // @grant    none
 // @match    https://github.com/*
 // @match    https://gist.github.com/*
-// @run-at   document-start
+// @grant    GM_addStyle
+// @run-at   document-end
 // ==/UserScript==
 
 (() => {
   'use strict';
-
-  const LINE_HEIGHT = '1.2';
-
-  function addStylesheet() {
-    let style = document.createElement('style');
-    style.textContent = [
-      '.blob-num,\n',
-      '.blob-code,\n',
-      '.markdown-body .highlight pre,\n',
-      '.markdown-body pre,\n',
-      '.cm-s-github-light .CodeMirror-lines,\n',
-      'textarea.file-editor-textarea,\n',
-      '.react-code-text,\n',
-      '.react-code-cell,\n',
-      '.react-code-cell > button,\n',
-      '.react-code-blob-table .react-code-cell,\n',
-      '.react-code-blob-table .react-code-cell > button\n',
-      '{\n',
-      `  line-height: ${LINE_HEIGHT};\n`,
-      '}\n',
-    ].join('');
-    document.head.appendChild(style);
-  }
-
-  if (document.readyState !== 'loading') {
-    addStylesheet();
-  } else {
-    document.addEventListener('readystatechange', () => {
-      if (document.readyState === 'loading') return;
-      addStylesheet();
-    });
-  }
+  GM_addStyle(`
+    .blob-num,
+    .blob-code,
+    .markdown-body .highlight pre,
+    .markdown-body pre,
+    .cm-s-github-light .CodeMirror-lines,
+    textarea.file-editor-textarea,
+    .react-code-text,
+    .react-code-cell,
+    .react-code-cell > button,
+    .react-code-blob-table .react-code-cell,
+    .react-code-blob-table .react-code-cell > button
+    {
+      line-height: 1.2;
+    }
+  `);
 })();
