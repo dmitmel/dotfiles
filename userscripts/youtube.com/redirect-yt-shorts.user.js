@@ -1,15 +1,15 @@
 // ==UserScript==
-// @name         Redirect YouTube shorts
-// @namespace    https://github.com/dmitmel
-// @version      1.0
-// @description  Redirects YouTube shorts to the player for normal videos
-// @author       dmitmel
-// @icon         https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_(2017).svg
-// @match        *://youtube.com/*
-// @match        *://www.youtube.com/*
-// @match        *://m.youtube.com/*
-// @grant        none
-// @run-at       document-start
+// @name        Redirect YouTube shorts
+// @namespace   https://github.com/dmitmel
+// @version     1.0
+// @description Redirects YouTube shorts to the player for normal videos
+// @author      dmitmel
+// @icon        https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_(2017).svg
+// @match       *://youtube.com/*
+// @match       *://www.youtube.com/*
+// @match       *://m.youtube.com/*
+// @grant       none
+// @run-at      document-start
 // ==/UserScript==
 
 (() => {

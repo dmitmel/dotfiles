@@ -1,14 +1,14 @@
 // ==UserScript==
-// @name         Sorry, Hacker News, not sorry
-// @namespace    https://github.com/dmitmel
-// @version      1.1
-// @description  Attempts to fix the "Sorry." responses from Hacker News
-// @author       dmitmel
-// @icon         https://news.ycombinator.com/y18.svg
-// @match        *://news.ycombinator.com/*
-// @grant        GM_xmlhttpRequest
-// @connect      hn.algolia.com
-// @run-at       document-start
+// @name        Sorry, Hacker News, not sorry
+// @namespace   https://github.com/dmitmel
+// @version     1.1
+// @description Attempts to fix the "Sorry." responses from Hacker News
+// @author      dmitmel
+// @icon        https://news.ycombinator.com/y18.svg
+// @match       *://news.ycombinator.com/*
+// @grant       GM_xmlhttpRequest
+// @connect     hn.algolia.com
+// @run-at      document-start
 // ==/UserScript==
 
 (() => {

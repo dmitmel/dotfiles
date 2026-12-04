@@ -1,13 +1,13 @@
 // ==UserScript==
-// @name     Disable the GitHub Codespaces hotkey
-// @namespace https://github.com/dmitmel
-// @version  1.4
+// @name        Disable the GitHub Codespaces hotkey
+// @namespace   https://github.com/dmitmel
+// @version     1.4
 // @description Stops GitHub.com from opening Codespaces when you accidentally hit the dot (.) key
-// @author   dmitmel
-// @icon     https://github.githubassets.com/favicons/favicon-dark.svg
-// @match    *://github.com/*
-// @grant    none
-// @run-at   document-start
+// @author      dmitmel
+// @icon        https://github.githubassets.com/favicons/favicon-dark.svg
+// @match       *://github.com/*
+// @grant       none
+// @run-at      document-start
 // ==/UserScript==
 
 (() => {
