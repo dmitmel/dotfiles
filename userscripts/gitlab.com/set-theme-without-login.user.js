@@ -1,7 +1,9 @@
 // ==UserScript==
-// @name        GitLab set theme without login
+// @name        Set the theme on GitLab without login
+// @namespace   https://github.com/dmitmel
 // @version     1.1
-// @description DOES NOT WORK
+// @description DOES NOT WORK!!!
+// @author      dmitmel
 // @icon        https://about.gitlab.com/images/ico/favicon-192x192.png
 // @match       *://gitlab.com/*
 // @match       *://salsa.debian.org/*

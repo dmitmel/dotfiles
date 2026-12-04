@@ -1,0 +1,1 @@
+[Violentmonkey](https://violentmonkey.github.io/) ([Firefox extension](https://addons.mozilla.org/firefox/addon/violentmonkey/), [Chrome extension](https://chrome.google.com/webstore/detail/violent-monkey/jinjaccalgkegednnccohejagnlnfdag)) is recommended for loading these.

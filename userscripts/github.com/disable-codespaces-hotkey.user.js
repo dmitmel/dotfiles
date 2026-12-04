@@ -1,6 +1,9 @@
 // ==UserScript==
-// @name     GitHub Codespaces hotkey (.) disabler
+// @name     Disable the GitHub Codespaces hotkey
+// @namespace https://github.com/dmitmel
 // @version  1.4
+// @description Stops GitHub.com from opening Codespaces when you accidentally hit the dot (.) key
+// @author   dmitmel
 // @icon     https://github.githubassets.com/favicons/favicon-dark.svg
 // @match    *://github.com/*
 // @grant    none

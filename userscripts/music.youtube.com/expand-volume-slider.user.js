@@ -1,6 +1,9 @@
 // ==UserScript==
 // @name     Expand the volume slider on YouTube Music
+// @namespace https://github.com/dmitmel
 // @version  1.0
+// @description Does exactly what it says on the tin
+// @author   dmitmel
 // @icon     https://music.youtube.com/img/favicon_96.png
 // @match    *://music.youtube.com/*
 // @grant    GM_addStyle

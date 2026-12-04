@@ -1,6 +1,9 @@
 // ==UserScript==
 // @name     YouTube screenshotter
+// @namespace https://github.com/dmitmel
 // @version  1.4
+// @description No longer necessary, as Firefox added an option to the context menu of videos for taking a snapshot of the video
+// @author   dmitmel
 // @icon     https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_(2017).svg
 // @match    *://www.youtube.com/*
 // @grant    none

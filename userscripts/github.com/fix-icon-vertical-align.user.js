@@ -1,6 +1,9 @@
 // ==UserScript==
-// @name     GitHub icon vertical alignment fix
+// @name     Fix vertical alignment of icons on GitHub
+// @namespace https://github.com/dmitmel
 // @version  1.4
+// @description NO LONGER NECESSARY
+// @author   dmitmel
 // @icon     https://github.githubassets.com/favicons/favicon-dark.svg
 // @match    *://github.com/*
 // @match    *://gist.github.com/*
