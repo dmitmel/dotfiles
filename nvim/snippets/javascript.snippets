@@ -54,7 +54,7 @@ snippet @number
 	/** @type {number} */ $0
 snippet @returns
 	/** @returns {$1} */$0
-snippet @ JSDoc comment
+snippet @jsd JSDoc comment
 	/**
 	 * @$0
 	 */
@@ -78,3 +78,16 @@ snippet @generic
 	@template ${0:T}
 snippet referencetypes
 	/// <reference types="${1:node}" />$0
+snippet userscript UserScript metadata block
+	// ==UserScript==
+	// @name        ${1:Awesome script}
+	// @namespace   https://github.com/dmitmel
+	// @version     1.0
+	// @description ${2:A script that does incredible things.}
+	// @author      dmitmel
+	// @icon        https://www.google.com/s2/favicons?domain=${3:example.com}&sz=96
+	// @match       *://${3:example.com}/*
+	// @match       *://www.${3:example.com}/*
+	// @grant       none
+	// ==/UserScript==
+	$0
