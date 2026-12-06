@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name        Set the theme on GitHub.com without login
 // @namespace   https://github.com/dmitmel
-// @version     1.1
+// @version     1.2
 // @description Sets my preferred theme on GitHub.com without the need for logging in
 // @author      dmitmel
 // @icon        https://github.githubassets.com/favicons/favicon-dark.svg
