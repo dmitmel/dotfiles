@@ -70,7 +70,10 @@ exe dotplug#define_plug_here()
   Plug 'https://github.com/AndrewRadev/linediff.vim'
   " Automatically close XML/HTML/JSX tags.
   if has('nvim-0.9.5')
-    Plug 'https://github.com/windwp/nvim-ts-autotag'
+    " NOTE: Temporarily switched to my fork, until these PRs of mine get merged:
+    " <https://github.com/windwp/nvim-ts-autotag/pull/268>
+    " <https://github.com/windwp/nvim-ts-autotag/pull/270>
+    Plug 'https://github.com/dmitmel/nvim-ts-autotag'
   else
     Plug 'https://github.com/alvan/vim-closetag'
   endif
