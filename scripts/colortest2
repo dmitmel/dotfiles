@@ -2,7 +2,9 @@
 
 import colorsys
 import math
-import shutil
+import sys
+
+from dotfiles.terminal_utils import get_terminal_size
 
 
 def float2byte(x: float) -> int:
@@ -18,14 +20,17 @@ def color(x: float, y: float) -> str:
 
 
 def main() -> None:
-  width, height = shutil.get_terminal_size()
+  width, height = get_terminal_size(sys.stdout.fileno())
 
+  pattern = [""]
   for y in range(height):
     for x in range(width):
       cx = (x + 0.5 - width / 2) / 2
       cy = y + 0.5 - height / 2
-      print(f"\033[48;2;{color(cx, cy + 0.25)}m\033[38;2;{color(cx, cy - 0.25)}m▀\033[0m", end="")
-    print()
+      pattern.append(f"\033[48;2;{color(cx, cy + 0.25)}m\033[38;2;{color(cx, cy - 0.25)}m▀\033[0m")
+    pattern.append("\n")
+
+  sys.stdout.writelines(pattern)
 
 
 if __name__ == "__main__":
