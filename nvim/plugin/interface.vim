@@ -123,11 +123,18 @@ set history=10000
   command! -bar -bang -complete=buffer -nargs=? Bwipeout exe dotfiles#bufclose#cmd('bwipeout<bang>', <q-args>)
 
   function! s:close_buffer(b) abort
-    if !empty(getcmdwintype()) || s:is_floating_window(0) || &previewwindow
+    if !empty(getcmdwintype()) || s:in_floating_window() || &previewwindow
       return 'close'
-    elseif tabpagenr('$') > 1 && exists('t:dotfiles_tab_is_for_git_diff')
-      return 'tabclose'
-    elseif index(['quickfix', 'help', 'nofile', 'nowrite'], &buftype) >= 0
+    endif
+
+    if &diff && tabpagenr('$') > 1
+      let windows_in_this_tab = range(1, winnr('$'))
+      if empty(filter(windows_in_this_tab, '!getwinvar(v:val, "&diff")'))
+        return 'tabclose'  " if the current tabpage contains nothing but diff windows
+      endif
+    endif
+
+    if index(['quickfix', 'help', 'nofile', 'nowrite'], &buftype) >= 0
       \ || index(['unload', 'delete', 'wipe'], &bufhidden) >= 0
       " This covers the special temporary buffer types, which are usually
       " created by commands which also split a new dedicated window just for the
@@ -139,7 +146,9 @@ set history=10000
       " |:bdelete| will take down all of them simultaneously, so |:close| only
       " the current split.
       return len(win_findbuf(bufnr('%'))) > 1 ? 'close' : 'bdelete'
-    elseif &buftype ==# 'terminal'
+    endif
+
+    if &buftype ==# 'terminal'
       " Always wipe out the terminal buffers, so that they don't show up in the
       " jump history, and skip confirmation when closing the stopped ones.
       return a:b . (dotutils#is_terminal_running('%') ? 'wipeout' : 'wipeout!')
@@ -231,11 +240,11 @@ set history=10000
   nnoremap <C-t> :<C-u>tab split<CR>
   nnoremap <A-t> :<C-u>tabclose<CR>
 
-  function! s:is_floating_window(id) abort
+  function! s:in_floating_window() abort
     if exists('*win_gettype')
-      return win_gettype(a:id) ==# 'popup'
+      return win_gettype() ==# 'popup'
     elseif exists('*nvim_win_get_config')
-      return !empty(nvim_win_get_config(a:id).relative)
+      return !empty(nvim_win_get_config(0).relative)
     else
       return 0
     endif
@@ -245,7 +254,7 @@ set history=10000
   " them in any way).
   if exists('*win_gettype') || exists('*nvim_win_get_config')
     function! s:close_floating_popup(rhs) abort
-      if s:is_floating_window(0) && !exists('w:fzf_lua_preview')
+      if s:in_floating_window() && !exists('w:fzf_lua_preview')
         return "\<C-w>c"
       elseif exists('b:lsp_floating_preview') && nvim_win_is_valid(b:lsp_floating_preview)
         " Can't close a window within an |<expr>| mapping because of textlock.

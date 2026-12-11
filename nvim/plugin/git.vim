@@ -50,7 +50,6 @@ nnoremap <leader>gr :<C-u>Git rebase --interactive<space>
 
 function! s:gdiffsplit(visual) abort
   tab Gdiffsplit
-  let t:dotfiles_tab_is_for_git_diff = 1
   wincmd p
   normal! zvzz
   if a:visual
