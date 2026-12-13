@@ -1,6 +1,7 @@
 if hlexists('vimTodo')
-  syn clear vimTodo
-  execute 'syn match vimTodo contained' dotfiles#todo_comments#get_pattern()
+  syntax clear vimTodo
+  execute 'syntax match vimTodo' dotfiles#todo_comments#get_pattern()
+    \ 'contained containedin=vim.*Comment'
 endif
 
 syntax match Boolean  "\<v:true\>"  contained containedin=vimVimVar
