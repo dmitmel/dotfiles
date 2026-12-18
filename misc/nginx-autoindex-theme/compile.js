@@ -1,45 +1,47 @@
 #!/usr/bin/env node
 /// <reference types="node" />
-const fs = require('fs/promises');
-const paths = require('path');
-const postcss = require('postcss');
-const postcssReporter = require('postcss-reporter');
-const cssnano = require('cssnano');
-const terser = require('terser');
-const babelCodeFrame = require('@babel/code-frame');
+import * as fs from 'fs';
+import Path from 'path';
+import Url from 'url';
+import * as terser from 'terser';
+import * as babelCodeFrame from '@babel/code-frame';
+import * as sass from 'sass';
 
+const __dirname = Path.dirname(Url.fileURLToPath(import.meta.url));
+
+// eslint-disable-next-line require-await
 async function main() {
-  let templatePath = paths.resolve(__dirname, 'template.xslt');
-  let stylesheetPath = paths.resolve(__dirname, 'styles.css');
-  let scriptPath = paths.resolve(__dirname, 'script.js');
+  let templatePath = Path.resolve(__dirname, 'template.xslt');
+  let stylesheetPath = Path.resolve(__dirname, 'styles.scss');
+  let scriptPath = Path.resolve(__dirname, 'script.js');
 
-  let stylesheetSrc = await fs.readFile(stylesheetPath, 'utf8');
   let stylesheetCompiled = '';
   try {
-    let result = await postcss
-      .default()
-      .use(postcssReporter())
-      .use(cssnano())
-      .process(stylesheetSrc, { from: stylesheetPath });
+    let result = sass.compile(stylesheetPath, {
+      style: 'compressed',
+      importers: [new sass.NodePackageImporter()],
+    });
     stylesheetCompiled = result.css;
   } catch (error) {
-    if (error.name === 'CssSyntaxError') {
-      let message = `${error.name}: ${error.message}`;
-      let code = error.showSourceCode();
-      if (code.length > 0) {
-        message = `${message}\n\n${code}\n`;
-      }
-      console.error(message);
+    if (error instanceof sass.Exception) {
+      // The message of this error will already be nicely formatted by Dart-Sass
+      // to include the file, location and the line of code where the error has
+      // occured + the Sass import stack.
+      console.error(error.message);
       return 1;
+    } else {
+      throw error;
     }
-    throw error;
   }
 
-  let scriptSrc = await fs.readFile(scriptPath, 'utf8');
+  let scriptSrc = fs.readFileSync(scriptPath, 'utf8');
   let scriptCompiled = '';
   try {
     let input = { [scriptPath]: scriptSrc };
-    let result = await terser.minify(input, { mangle: false });
+    // There is no point in calling the asynchronous `terser.minify()` function
+    // as Terser has not contained *any* async code for a long time now
+    // <https://github.com/terser/terser/blob/v5.51.4/CHANGELOG.md?plain=1#L247>
+    let result = terser.minify_sync(input, { mangle: false });
     scriptCompiled = result.code;
   } catch (error) {
     if (error.name === 'SyntaxError') {
@@ -51,11 +53,12 @@ async function main() {
       }
       console.error(message);
       return 1;
+    } else {
+      throw error;
     }
-    throw error;
   }
 
-  let templateSrc = await fs.readFile(templatePath, 'utf8');
+  let templateSrc = fs.readFileSync(templatePath, 'utf8');
   let templateCompiled = templateSrc.replace(
     /(<!--\s*include\s+(\S+)\s+start\s*-->)[^]*(<!--\s*include\s+\2\s+end\s*-->)/g,
     (matched, includeStart, includedFile, includeEnd) => {
@@ -86,7 +89,7 @@ async function main() {
       return `${includeStart}\n${xmlLines.join('\n')}\n${includeEnd}`;
     },
   );
-  await fs.writeFile(templatePath, templateCompiled);
+  fs.writeFileSync(templatePath, templateCompiled);
 
   return 0;
 }

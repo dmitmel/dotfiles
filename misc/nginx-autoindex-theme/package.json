@@ -1,5 +1,6 @@
 {
   "private": true,
+  "type": "module",
   "engines": {
     "node": ">=14.0.0"
   },
@@ -8,9 +9,7 @@
   },
   "dependencies": {
     "@babel/code-frame": "^8.0.0",
-    "cssnano": "^8.0.2",
-    "postcss": "^8.5.10",
-    "postcss-reporter": "^7.1.0",
+    "sass": "^2.1.0",
     "terser": "^5.51.3"
   },
   "devDependencies": {
