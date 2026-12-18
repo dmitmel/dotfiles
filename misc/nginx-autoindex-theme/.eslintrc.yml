@@ -1,0 +1,27 @@
+overrides:
+  - files: 'compile.js'
+    extends: eslint-config-dmitmel/presets/node
+
+    parserOptions:
+      ecmaVersion: latest
+
+    settings:
+      # <https://eslint-community.github.io/eslint-plugin-es-x/#the-aggressive-mode>
+      es-x: { aggressive: true }
+
+    rules:
+      n/hashbang: off
+
+  - files: 'script.js'
+    extends: eslint-config-dmitmel/presets/browser
+
+    parserOptions:
+      ecmaVersion: 2015
+
+    rules:
+      # Need to pass `undefined` to the constructor of `Intl.Collator` to
+      # specify the system locale
+      no-undefined: off
+      # After minimization, string concatenation ends up being shorter than
+      # template interpolation. By just a single character, but still!!!
+      prefer-template: off
