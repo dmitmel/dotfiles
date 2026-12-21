@@ -1,3 +1,91 @@
+@mixin colors(
+  $body-bg,
+  $body-fg,
+  $link-color,
+  $link-hover,
+  $link-active,
+  $nav-border,
+  $table-border,
+  $nav-bg,
+  $thead-bg,
+  $tfoot-bg,
+  $table-row-hover,
+  $table-column-fg,
+  $table-column-hover,
+  $table-column-active-fg
+) {
+  body {
+    background: $body-bg;
+    color: $body-fg;
+  }
+
+  a {
+    color: $link-color;
+  }
+
+  a:hover,
+  a:focus {
+    color: $link-hover;
+  }
+
+  a:active {
+    color: $link-active;
+  }
+
+  th {
+    color: $table-column-fg;
+  }
+
+  .nav {
+    border-color: $nav-border;
+  }
+
+  .main,
+  td,
+  th {
+    border-color: $table-border;
+  }
+
+  .nav,
+  table {
+    background: $nav-bg;
+  }
+
+  thead {
+    background: $thead-bg;
+  }
+
+  tfoot {
+    background: $tfoot-bg;
+  }
+
+  tbody > tr {
+    &:hover {
+      background: $table-row-hover;
+    }
+    // Put this selector in a separate rule set (instead of joining it with a
+    // comma with the one above) because browsers reject an entire rule set if
+    // they don't understand even just one of its selectors, so if an old
+    // browser lacks support for `:focus-within`, it will throw out the `:hover`
+    // selector (which has been supported since forever) as well.
+    // <https://stackoverflow.com/a/50788621/12005228>
+    &:focus-within {
+      background: $table-row-hover;
+    }
+  }
+
+  th.sort > a {
+    &:hover,
+    &:focus,
+    &:active {
+      background: $table-column-hover;
+    }
+    &:active {
+      color: $table-column-active-fg;
+    }
+  }
+}
+
 * {
   box-sizing: border-box;
 }
@@ -6,24 +94,16 @@ body {
   margin: 8px;
   font-family: monospace;
   line-height: 1.2;
-  background: #383838;
-  color: #dadada;
 }
 
 a {
   text-decoration: none;
-  color: #7eafe9;
 }
 
 a:hover,
 a:focus,
 a:active {
   text-decoration: underline;
-  color: #d1c5e9;
-}
-
-a:active {
-  color: #e6bdbc;
 }
 
 svg.icon {
@@ -37,18 +117,24 @@ svg.icon {
 .main {
   max-width: 900px;
   margin: 8px auto;
-  border: 1px solid #292929;
   overflow: auto;
 }
 
-.nav {
+.breadcrumbs {
   padding: 6px 12px;
-  background: #404040;
-}
-
-.nav > * {
+  // <https://stackoverflow.com/a/11695444/12005228>
+  // To fix offset from the right edge of our container in case of overflow
   display: inline-block;
-  margin-right: 3px;
+
+  > * {
+    display: inline-block;
+  }
+
+  // Add gaps between consecutive child elements (the choice of the selector is
+  // explained further down in the file)
+  > * + * {
+    margin-left: 3px;
+  }
 }
 
 table {
@@ -56,44 +142,39 @@ table {
   border-spacing: 0;
 }
 
-tr > * {
-  background: #404040;
-  border: 1px #292929;
-  border-bottom-style: solid;
+// NOTE: The outer border of the <table> is covered by its parent, `div.main`.
+// This is done because `.main` is set up to be the scroll container for the
+// <table> in case it becomes wide enough as to overflow, and in that case I
+// want the outer border to visually stay in place if the table is scrolled.
+.nav,
+.main,
+td,
+th {
+  border: 1px solid;
 }
 
-table > :last-child > tr:last-child > * {
-  border-bottom-style: none;
-}
-
-thead > tr > * {
-  background: #353535;
-  border-right-style: solid;
-}
-
-table > * > tr > :last-child {
-  border-right-style: none;
-}
-
-tfoot > tr > * {
-  background: #383838;
-}
-
-tbody > tr:hover > *,
-tbody > tr:focus-within > * {
-  background: #4c4c4c;
-}
-
-tr > * {
-  white-space: nowrap;
-  text-align: left;
+td {
+  // Shorthand to set only the top border and simultaneously disable borders on
+  // every other side.
+  border-width: 1px 0 0;
 }
 
 th {
   font-weight: bold;
+  // Kill all borders surrounding <th> cells, except for the left border, which
+  // will be introduced by the rule below.
+  border-width: 0;
 }
 
-tr > *,
+// Add horizontal borders between consecutive <th> cells (this selector will
+// match everything BUT the first <th>, and is way more portable than, say,
+// `th:not(:first-child)`, or even `th:last-child`).
+th + th {
+  border-left-width: 1px;
+}
+
+td,
+th,
 th.sort > a {
   padding: 4px 12px;
 }
@@ -109,86 +190,78 @@ th.sort > a {
   color: unset;
 }
 
-th.sort > a:hover,
-th.sort > a:focus,
-th.sort > a:active {
-  background: #3d3d3d;
-}
-
 th > svg.icon {
   width: 0.75em;
   height: 0.75em;
 }
 
-tr > [data-col='icon'] {
+[data-col='icon'] {
   width: 1em;
   padding-right: 0;
 }
 
-tr > [data-col='icon'] + * {
+// Match any tag to the right of an icon column
+[data-col='icon'] + * {
   padding-left: 6px;
 }
 
-tr > [data-col='name'] {
+[data-col='name'] {
   width: 100%;
 }
 
-td[data-col='name'],
-.nav {
+.nav,
+table,
+td[data-col='name'] {
   white-space: pre;
+}
+
+td,
+th {
+  text-align: left;
 }
 
 td[data-col='size'] {
   text-align: right;
 }
 
+@include colors(
+  $body-bg: #383838,
+  $body-fg: #dadada,
+
+  $link-color: #7eafe9,
+  $link-hover: #d1c5e9,
+  $link-active: #e6bdbc,
+
+  $nav-border: #292929,
+  $nav-bg: #404040,
+
+  $table-border: #292929,
+  $thead-bg: #353535,
+  $tfoot-bg: #383838,
+  $table-row-hover: #4c4c4c,
+  $table-column-fg: #d0d0d0,
+  $table-column-hover: #3d3d3d,
+  $table-column-active-fg: #ffffff
+);
+
 @media (prefers-color-scheme: light) {
-  body {
-    background: #f5f5f5;
-    color: #303030;
-  }
+  @include colors(
+    $body-bg: #f5f5f5,
+    $body-fg: #303030,
 
-  a {
-    color: #5294e2;
-  }
+    $link-color: #5294e2,
+    $link-hover: #8c6ec9,
+    $link-active: #c15b58,
 
-  a:hover,
-  a:focus,
-  a:active {
-    color: #8c6ec9;
-  }
+    $nav-border: #bababa,
+    $nav-bg: #ffffff,
 
-  a:active {
-    color: #c15b58;
-  }
-
-  .nav {
-    border-color: #bababa;
-  }
-
-  .main,
-  tr > * {
-    border-color: #c7c7c7;
-  }
-
-  .nav,
-  tr > * {
-    background: #ffffff;
-  }
-
-  thead > tr > *,
-  tfoot > tr > * {
-    background: #f5f5f5;
-  }
-
-  tbody > tr:hover > *,
-  tbody > tr:focus-within > * {
-    background: #f5f5f5;
-  }
-
-  th.sort > a:hover,
-  th.sort > a:focus,
-  th.sort > a:active {
-    background: #fafafa;
-  }
+    $table-border: #c7c7c7,
+    $thead-bg: #f5f5f5,
+    $tfoot-bg: #f5f5f5,
+    $table-row-hover: #f5f5f5,
+    $table-column-fg: #3f3f3f,
+    $table-column-hover: #fafafa,
+    $table-column-active-fg: #000000
+  );
 }

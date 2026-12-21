@@ -26,7 +26,7 @@ async function main() {
     if (error instanceof sass.Exception) {
       // The message of this error will already be nicely formatted by Dart-Sass
       // to include the file, location and the line of code where the error has
-      // occured + the Sass import stack.
+      // occurred + the Sass import stack.
       console.error(error.message);
       return 1;
     } else {
@@ -61,7 +61,7 @@ async function main() {
   let templateSrc = fs.readFileSync(templatePath, 'utf8');
   let templateCompiled = templateSrc.replace(
     /(<!--\s*include\s+(\S+)\s+start\s*-->)[^]*(<!--\s*include\s+\2\s+end\s*-->)/g,
-    (matched, includeStart, includedFile, includeEnd) => {
+    (matched, includeStart, includedFile, includeEnd, matchedOffset) => {
       let code = null;
       let wordCharRegex = null;
       if (includedFile === 'styles.css') {
@@ -70,23 +70,26 @@ async function main() {
       } else if (includedFile === 'script.js') {
         code = scriptCompiled;
         wordCharRegex = /[A-Za-z0-9_$]/;
-      }
-      if (code == null) {
+      } else {
         return matched;
       }
 
       // return `${includeStart}<![CDATA[${code}]]>${includeEnd}`;
 
+      let prevLineEnd = templateSrc.lastIndexOf('\n', matchedOffset);
+      let [indent] = templateSrc.slice(prevLineEnd + 1).match(/^\s*/);
+
       let xmlLines = [];
-      // Note that wrapped text is not what is interpreted by the browser, it
-      // is only wrapped for avoiding very long lines in the source code of the
-      // XSLT template. After the template is evaluated, the broken text is
-      // assembled back into a single minified long line.
-      let wrapWidth = 200;
+      // Note that wrapped text is not what gets interpreted by the browser, I
+      // only wrap it to avoid having very long lines in the source code of the
+      // XSLT template (long lines can easily grind syntax highlighting in Vim
+      // to a halt). After the template is evaluated, the text that had been
+      // broken up is re-assembled back into a single minified long line.
+      let wrapWidth = 80;
       for (let line of wrapText(code, wrapWidth, wordCharRegex)) {
-        xmlLines.push(`  <xsl:text>${xmlEscape(line)}</xsl:text>`);
+        xmlLines.push(`${indent}  <xsl:text>${xmlEscape(line)}</xsl:text>`);
       }
-      return `${includeStart}\n${xmlLines.join('\n')}\n${includeEnd}`;
+      return `${includeStart}\n${xmlLines.join('\n')}\n${indent}${includeEnd}`;
     },
   );
   fs.writeFileSync(templatePath, templateCompiled);

@@ -161,23 +161,40 @@ POSSIBILITY OF SUCH DAMAGE.
 
         <meta property="theme-color" content="#2b2b2b" />
 
-<style type="text/css"><!-- include styles.css start -->
-  <xsl:text>*{box-sizing:border-box}body{margin:8px;font-family:monospace;line-height:1.2;background:#383838;color:#dadada}a{text-decoration:none;color:#7eafe9}a:hover,a:focus,a:active{text-decoration:underline;</xsl:text>
-  <xsl:text>color:#d1c5e9}a:active{color:#e6bdbc}svg.icon{width:1em;height:1em;fill:currentColor;vertical-align:-0.125em}.nav,.main{max-width:900px;margin:8px auto;border:1px solid #292929;overflow:auto}.nav{</xsl:text>
-  <xsl:text>padding:6px 12px;background:#404040}.nav&gt;*{display:inline-block;margin-right:3px}table{width:100%;border-spacing:0}tr&gt;*{background:#404040;border:1px #292929;border-bottom-style:solid}table&gt;:</xsl:text>
-  <xsl:text>last-child&gt;tr:last-child&gt;*{border-bottom-style:none}thead&gt;tr&gt;*{background:#353535;border-right-style:solid}table&gt;*&gt;tr&gt;:last-child{border-right-style:none}tfoot&gt;tr&gt;*{background:#383838}tbody&gt;tr:hover&gt;*</xsl:text>
-  <xsl:text>,tbody&gt;tr:focus-within&gt;*{background:#4c4c4c}tr&gt;*{white-space:nowrap;text-align:left}th{font-weight:bold}tr&gt;*,th.sort&gt;a{padding:4px 12px}th.sort{padding:0}th.sort&gt;a{display:block;cursor:pointer;</xsl:text>
-  <xsl:text>text-decoration:unset;color:unset}th.sort&gt;a:hover,th.sort&gt;a:focus,th.sort&gt;a:active{background:#3d3d3d}th&gt;svg.icon{width:.75em;height:.75em}tr&gt;[data-col=icon]{width:1em;padding-right:0}tr&gt;[data-col=</xsl:text>
-  <xsl:text>icon]+*{padding-left:6px}tr&gt;[data-col=name]{width:100%}td[data-col=name],.nav{white-space:pre}td[data-col=size]{text-align:right}@media(prefers-color-scheme: light){body{background:#f5f5f5;color:</xsl:text>
-  <xsl:text>#303030}a{color:#5294e2}a:hover,a:focus,a:active{color:#8c6ec9}a:active{color:#c15b58}.nav{border-color:#bababa}.main,tr&gt;*{border-color:#c7c7c7}.nav,tr&gt;*{background:#fff}thead&gt;tr&gt;*,tfoot&gt;tr&gt;*{</xsl:text>
-  <xsl:text>background:#f5f5f5}tbody&gt;tr:hover&gt;*,tbody&gt;tr:focus-within&gt;*{background:#f5f5f5}th.sort&gt;a:hover,th.sort&gt;a:focus,th.sort&gt;a:active{background:#fafafa}}</xsl:text>
-<!-- include styles.css end --></style>
+        <style type="text/css"><!-- include styles.css start -->
+          <xsl:text>*{box-sizing:border-box}body{margin:8px;font-family:monospace;line-height:1.2}a{</xsl:text>
+          <xsl:text>text-decoration:none}a:hover,a:focus,a:active{text-decoration:underline}svg.icon</xsl:text>
+          <xsl:text>{width:1em;height:1em;fill:currentColor;vertical-align:-0.125em}.nav,.main{</xsl:text>
+          <xsl:text>max-width:900px;margin:8px auto;overflow:auto}.breadcrumbs{padding:6px 12px;</xsl:text>
+          <xsl:text>display:inline-block}.breadcrumbs&gt;*{display:inline-block}.breadcrumbs&gt;*+*{</xsl:text>
+          <xsl:text>margin-left:3px}table{width:100%;border-spacing:0}.nav,.main,td,th{border:1px </xsl:text>
+          <xsl:text>solid}td{border-width:1px 0 0}th{font-weight:bold;border-width:0}th+th{</xsl:text>
+          <xsl:text>border-left-width:1px}td,th,th.sort&gt;a{padding:4px 12px}th.sort{padding:0}th.sort</xsl:text>
+          <xsl:text>&gt;a{display:block;cursor:pointer;text-decoration:unset;color:unset}th&gt;svg.icon{</xsl:text>
+          <xsl:text>width:.75em;height:.75em}[data-col=icon]{width:1em;padding-right:0}[data-col=</xsl:text>
+          <xsl:text>icon]+*{padding-left:6px}[data-col=name]{width:100%}.nav,table,td[data-col=name]</xsl:text>
+          <xsl:text>{white-space:pre}td,th{text-align:left}td[data-col=size]{text-align:right}body{</xsl:text>
+          <xsl:text>background:#383838;color:#dadada}a{color:#7eafe9}a:hover,a:focus{color:#d1c5e9}a</xsl:text>
+          <xsl:text>:active{color:#e6bdbc}th{color:#d0d0d0}.nav{border-color:#292929}.main,td,th{</xsl:text>
+          <xsl:text>border-color:#292929}.nav,table{background:#404040}thead{background:#353535}</xsl:text>
+          <xsl:text>tfoot{background:#383838}tbody&gt;tr:hover{background:#4c4c4c}tbody&gt;tr:focus-within</xsl:text>
+          <xsl:text>{background:#4c4c4c}th.sort&gt;a:hover,th.sort&gt;a:focus,th.sort&gt;a:active{background:</xsl:text>
+          <xsl:text>#3d3d3d}th.sort&gt;a:active{color:#fff}@media(prefers-color-scheme: light){body{</xsl:text>
+          <xsl:text>background:#f5f5f5;color:#303030}a{color:#5294e2}a:hover,a:focus{color:#8c6ec9}a</xsl:text>
+          <xsl:text>:active{color:#c15b58}th{color:#3f3f3f}.nav{border-color:#bababa}.main,td,th{</xsl:text>
+          <xsl:text>border-color:#c7c7c7}.nav,table{background:#fff}thead{background:#f5f5f5}tfoot{</xsl:text>
+          <xsl:text>background:#f5f5f5}tbody&gt;tr:hover{background:#f5f5f5}tbody&gt;tr:focus-within{</xsl:text>
+          <xsl:text>background:#f5f5f5}th.sort&gt;a:hover,th.sort&gt;a:focus,th.sort&gt;a:active{background:</xsl:text>
+          <xsl:text>#fafafa}th.sort&gt;a:active{color:#000}}</xsl:text>
+        <!-- include styles.css end --></style>
 
       </head>
       <body>
 
         <div class="nav">
-          <xsl:call-template name="breadcrumbs"><xsl:with-param name="full_path" select="$ngx_path" /></xsl:call-template>
+          <div class="breadcrumbs">
+            <xsl:call-template name="breadcrumbs"><xsl:with-param name="full_path" select="$ngx_path" /></xsl:call-template>
+          </div>
         </div>
 
         <div class="main">
@@ -266,20 +283,38 @@ POSSIBILITY OF SUCH DAMAGE.
           </defs>
         </svg>
 
-<script type="text/javascript"><!-- include script.js start -->
-  <xsl:text>(()=&gt;{"use strict";for(let table of document.getElementsByTagName("table")){for(let td of table.getElementsByTagName("td")){let data=td.dataset;if("mtime"===data.col&amp;&amp;null!=data.val){let date=new Date</xsl:text>
-  <xsl:text>(data.val||td.innerText);if(isNaN(date))delete data.val;else{data.val=date.getTime();let x="2-digit";td.innerText=date.toLocaleString([],{year:x,month:x,day:x,hour:x,minute:x,second:x})}}}let tBody=</xsl:text>
-  <xsl:text>table.tBodies[1],tRows=Array.from(tBody.rows),tHeaders=table.tHead.getElementsByTagName("th"),createSorterFn=(sortCol,sortDir)=&gt;{let findCol=tr=&gt;{for(let td of tr.getElementsByTagName("td"))if(td.</xsl:text>
-  <xsl:text>dataset.col===sortCol)return td;return null},compare=(a,b)=&gt;a&gt;b?1:a&lt;b?-1:0,getValue=_td=&gt;null,nan2null=x=&gt;isNaN(x)?null:x;return"name"===sortCol?(getValue=td=&gt;td.innerText,compare="undefined"!=typeof </xsl:text>
-  <xsl:text>Intl?new Intl.Collator(void 0,{numeric:!0}).compare:(a,b)=&gt;a.localeCompare(b)):("size"===sortCol||"mtime"===sortCol)&amp;&amp;(getValue=td=&gt;nan2null(parseInt(td.dataset.val,10))),(a,b)=&gt;compare(getValue(</xsl:text>
-  <xsl:text>findCol(a)),getValue(findCol(b)))*sortDir},updateSortIcons=(clickedTh,sortDir)=&gt;{for(let th of tHeaders){let sortDirStr="none",icon="none";th===clickedTh&amp;&amp;(sortDirStr=sortDir&gt;0?"asc":sortDir&lt;0?"dsc":"</xsl:text>
-  <xsl:text>none",icon="sort-"+sortDirStr),th.dataset.sortDir=sortDirStr;for(let svgUse of th.querySelectorAll("svg.icon &gt; use"))svgUse.setAttribute("href","#icon-"+icon)}};for(let th of tHeaders){th.classList.</xsl:text>
-  <xsl:text>add("sort");let thBtn=document.createElement("a");thBtn.href="#";for(let child of Array.from(th.childNodes))thBtn.appendChild(child);th.appendChild(thBtn),thBtn.addEventListener("click",event=&gt;{let </xsl:text>
-  <xsl:text>newSortDir;event.preventDefault(),newSortDir="asc"===th.dataset.sortDir?-1:"dsc"===th.dataset.sortDir?0:1,updateSortIcons(th,newSortDir);let newRows=tRows.slice();0!==newSortDir&amp;&amp;newRows.sort(</xsl:text>
-  <xsl:text>createSorterFn(th.dataset.col,newSortDir));for(let tr of newRows)tBody.appendChild(tr)})}}window.addEventListener("keydown",event=&gt;{if(!(event.shiftKey||event.altKey||event.ctrlKey||event.metaKey)){</xsl:text>
-  <xsl:text>let dir;switch(event.code){case"ArrowUp":case"KeyK":dir=-1;break;case"ArrowDown":case"KeyJ":dir=1;break;default:return}event.preventDefault();let focusable=Array.from(document.querySelectorAll("tbody </xsl:text>
-  <xsl:text>a")),idx=focusable.indexOf(document.activeElement);idx&lt;0?idx=dir&gt;0?0:focusable.length-1:idx+=dir,null!=focusable[idx]&amp;&amp;focusable[idx].focus()}})})();</xsl:text>
-<!-- include script.js end --></script>
+        <script type="text/javascript"><!-- include script.js start -->
+          <xsl:text>(()=&gt;{"use strict";for(let table of document.getElementsByTagName("table")){for(</xsl:text>
+          <xsl:text>let td of table.getElementsByTagName("td")){let data=td.dataset;if("mtime"===</xsl:text>
+          <xsl:text>data.col&amp;&amp;null!=data.val){let date=new Date(data.val||td.innerText);if(isNaN(</xsl:text>
+          <xsl:text>date))delete data.val;else{data.val=date.getTime();let x="2-digit";td.innerText=</xsl:text>
+          <xsl:text>date.toLocaleString([],{year:x,month:x,day:x,hour:x,minute:x,second:x})}}}let </xsl:text>
+          <xsl:text>tBody=table.tBodies[1],tRows=Array.from(tBody.rows),tHeaders=table.tHead.</xsl:text>
+          <xsl:text>getElementsByTagName("th"),createSorterFn=(sortCol,sortDir)=&gt;{let findCol=tr=&gt;{</xsl:text>
+          <xsl:text>for(let td of tr.getElementsByTagName("td"))if(td.dataset.col===sortCol)return </xsl:text>
+          <xsl:text>td;return null},compare=(a,b)=&gt;a&gt;b?1:a&lt;b?-1:0,getValue=_td=&gt;null,nan2null=x=&gt;</xsl:text>
+          <xsl:text>isNaN(x)?null:x;return"name"===sortCol?(getValue=td=&gt;td.innerText,compare="</xsl:text>
+          <xsl:text>undefined"!=typeof Intl?new Intl.Collator(void 0,{numeric:!0}).compare:(a,b)=&gt;a.</xsl:text>
+          <xsl:text>localeCompare(b)):("size"===sortCol||"mtime"===sortCol)&amp;&amp;(getValue=td=&gt;nan2null(</xsl:text>
+          <xsl:text>parseInt(td.dataset.val,10))),(a,b)=&gt;compare(getValue(findCol(a)),getValue(</xsl:text>
+          <xsl:text>findCol(b)))*sortDir},updateSortIcons=(clickedTh,sortDir)=&gt;{for(let th of </xsl:text>
+          <xsl:text>tHeaders){let sortDirStr="none",icon="none";th===clickedTh&amp;&amp;(sortDirStr=sortDir&gt;</xsl:text>
+          <xsl:text>0?"asc":sortDir&lt;0?"dsc":"none",icon="sort-"+sortDirStr),th.dataset.sortDir=</xsl:text>
+          <xsl:text>sortDirStr;for(let svgUse of th.querySelectorAll("svg.icon &gt; use"))svgUse.</xsl:text>
+          <xsl:text>setAttribute("href","#icon-"+icon)}};for(let th of tHeaders){th.classList.add("</xsl:text>
+          <xsl:text>sort");let thBtn=document.createElement("a");thBtn.href="#";for(let child of </xsl:text>
+          <xsl:text>Array.from(th.childNodes))thBtn.appendChild(child);th.appendChild(thBtn),thBtn.</xsl:text>
+          <xsl:text>addEventListener("click",event=&gt;{let newSortDir;event.preventDefault(),</xsl:text>
+          <xsl:text>newSortDir="asc"===th.dataset.sortDir?-1:"dsc"===th.dataset.sortDir?0:1,</xsl:text>
+          <xsl:text>updateSortIcons(th,newSortDir);let newRows=tRows.slice();0!==newSortDir&amp;&amp;newRows</xsl:text>
+          <xsl:text>.sort(createSorterFn(th.dataset.col,newSortDir));for(let tr of newRows)tBody.</xsl:text>
+          <xsl:text>appendChild(tr)})}}window.addEventListener("keydown",event=&gt;{if(!(event.shiftKey</xsl:text>
+          <xsl:text>||event.altKey||event.ctrlKey||event.metaKey)){let dir;switch(event.code){case"</xsl:text>
+          <xsl:text>ArrowUp":case"KeyK":dir=-1;break;case"ArrowDown":case"KeyJ":dir=1;break;default:</xsl:text>
+          <xsl:text>return}event.preventDefault();let focusable=Array.from(document.querySelectorAll</xsl:text>
+          <xsl:text>("tbody a")),idx=focusable.indexOf(document.activeElement);idx&lt;0?idx=dir&gt;0?0:</xsl:text>
+          <xsl:text>focusable.length-1:idx+=dir,null!=focusable[idx]&amp;&amp;focusable[idx].focus()}})})();</xsl:text>
+        <!-- include script.js end --></script>
 
       </body>
     </html>
