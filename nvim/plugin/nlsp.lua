@@ -90,6 +90,24 @@ lsp_ignition.enable({
   'stylua',
 })
 
+---@param client vim.lsp.Client
+---@return boolean
+function dotfiles.filter_lsp_formatters(client)
+  local function is_running(name) return #lsp.get_clients({ name = name }) > 0 end
+  local name = client.name
+  if name == 'lua_ls' and is_running('stylua') then return false end
+  if name == 'tombi' then return false end
+  if
+    (
+      (name == 'html' or name == 'cssls' or name == 'vtsls' or name == 'yamlls')
+      or (name == 'jsonls' or name == 'ts_ls' or name == 'tsc' or name == 'vtsls')
+    ) and is_running('prettier')
+  then
+    return false
+  end
+  return true
+end
+
 if dotplug.has('conform.nvim') then
   require('conform').setup({
     default_format_opts = {
@@ -122,6 +140,7 @@ vim.api.nvim_create_user_command('LspFormat', function(cmd) --
       start = { cmd.line1, 0 },
       ['end'] = { cmd.line2, vim.fn.col({ cmd.line2, '$' }) - 1 },
     } or nil,
+    filter = dotfiles.filter_lsp_formatters,
   })
 end, { bar = true, range = true, nargs = '?', complete = complete_formatters })
 
@@ -153,6 +172,7 @@ map({ 'n', 'x' }, '<space>f', function()
       -- so I expect all servers to handle this extra field without any problems.
       dmitmel_dotfiles_lsp_formatting_was_manually_triggered = true,
     } --[[@as any]],
+    filter = dotfiles.filter_lsp_formatters,
   })
 end, { desc = 'lsp.buf.format()' })
 

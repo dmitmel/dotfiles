@@ -11,9 +11,4 @@ return {
   build_settings = function(ctx)
     ctx.settings:merge(ctx.new_settings:pick({ 'tsserver', 'javascript', 'typescript', 'js/ts' }))
   end,
-
-  on_init = function(client)
-    client.server_capabilities.documentFormattingProvider = false
-    client.server_capabilities.documentRangeFormattingProvider = false
-  end,
 }

@@ -9,10 +9,6 @@ return {
   cmd = { 'vscode-json-language-server', '--stdio' },
   filetypes = { 'json', 'jsonc', 'json5' },
 
-  init_options = {
-    provideFormatter = false,
-  },
-
   build_settings = function(ctx)
     local merger = { json = { schemas = utils.concat_lists } }
 

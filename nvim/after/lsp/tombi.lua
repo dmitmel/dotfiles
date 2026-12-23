@@ -22,9 +22,6 @@ return {
   end,
 
   on_init = function(client)
-    client.server_capabilities.documentFormattingProvider = false
-    client.server_capabilities.documentRangeFormattingProvider = false
-
     for _, association in ipairs(vim.tbl_get(client.settings, 'toml', 'schemas') or {}) do
       client:notify('tombi/associateSchema', association)
     end

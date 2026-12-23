@@ -11,7 +11,6 @@ return {
   init_options = {
     embeddedLanguages = { css = true, javascript = true },
     configurationSection = { 'html', 'css', 'javascript' },
-    provideFormatter = false,
   },
 
   build_settings = function(ctx)
